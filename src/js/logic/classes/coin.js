@@ -1,3 +1,10 @@
+const frames = [
+  { width: 16, shine: 4 },
+  { width: 12, shine: 4 },
+  { width: 6, shine: 2 },
+  { width: 12, shine: 6 },
+];
+
 /**
  * Represents a coin in the game
  * @class
@@ -38,17 +45,40 @@ export default class Coin {
    * @param {CanvasRenderingContext2D} ctx - The canvas rendering context
    */
   render(ctx) {
-    if (!this.collected) {
-      ctx.fillStyle = "#ffd700";
-      ctx.beginPath();
-      ctx.arc(
-        this.x + this.width / 2,
-        this.y + this.height / 2,
-        this.width / 2,
-        0,
-        Math.PI * 2,
-      );
-      ctx.fill();
+    if (this.collected) return;
+
+    const { width, shine } = frames[this.frame];
+    const x = Math.round(this.x) + (16 - width) / 2;
+    const y = Math.round(this.y);
+    const previousColor = ctx.fillStyle;
+
+    ctx.fillStyle = "#351632";
+    if (width > 6) {
+      ctx.fillRect(x, y + 4, width, 8);
+      ctx.fillRect(x + 2, y + 2, width - 4, 12);
+      ctx.fillRect(x + 4, y, width - 8, 16);
+    } else {
+      ctx.fillRect(x, y, 6, 16);
     }
+
+    ctx.fillStyle = "#ef920d";
+    if (width > 6) {
+      ctx.fillRect(x + 2, y + 4, width - 4, 8);
+      ctx.fillStyle = "#ffda32";
+      ctx.fillRect(x + 4, y + 2, width - 8, 12);
+      ctx.fillRect(x + 2, y + 4, width - 6, 6);
+      ctx.fillStyle = "#ef920d";
+      ctx.fillRect(x + width / 2 - 1, y + 5, 2, 6);
+      ctx.fillRect(x + 4, y + 12, width - 8, 2);
+    } else {
+      ctx.fillRect(x + 2, y + 2, 2, 12);
+      ctx.fillStyle = "#ffda32";
+      ctx.fillRect(x + 2, y + 2, 2, 8);
+    }
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(x + shine, y + 3, 2, this.frame === 0 ? 6 : 3);
+    if (this.frame === 0) ctx.fillRect(x + shine - 2, y + 5, 6, 2);
+    ctx.fillStyle = previousColor;
   }
 }
