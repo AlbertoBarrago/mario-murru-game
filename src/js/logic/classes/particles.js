@@ -95,6 +95,25 @@ export default class ParticleSystem {
     }
   }
 
+  /** Emit two short, low puffs at the contact point. */
+  createLandingDust(x, y) {
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 4; i++) {
+        this.particles.push(
+          new this.#Particle(
+            x + side * 12,
+            y - 3,
+            side * (1 + i * 0.6),
+            -1.6 + i * 0.3,
+            4 - i * 0.5,
+            "#ffedbc",
+            16,
+          ),
+        );
+      }
+    }
+  }
+
   /**
    * Creates an explosion effect at the specified position
    * @param {number} x - X position

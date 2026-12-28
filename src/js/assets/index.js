@@ -25,6 +25,7 @@ function loadAssets() {
     { name: "enemies_sprite", src: "public/images/sprites/enemies.svg" },
     { name: "princess_sprite", src: "public/images/sprites/princess.svg" },
     { name: "castle", src: "public/images/png/castle.png" },
+    { name: "terrace", src: "public/images/terrace.svg" },
   ];
 
   assets.total = imagesToLoad.length;

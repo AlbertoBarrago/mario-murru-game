@@ -38,12 +38,12 @@ describe("Assets", () => {
   describe("loadAssets", () => {
     it("should initialize total asset count correctly", () => {
       loadAssets();
-      expect(assets.total).toBe(5); // Current number of images to load
+      expect(assets.total).toBe(6);
     });
 
     it("should create Image instances for each asset", () => {
       loadAssets();
-      expect(global.Image).toHaveBeenCalledTimes(5);
+      expect(global.Image).toHaveBeenCalledTimes(6);
     });
 
     it("should handle image loading errors and use placeholder", () => {

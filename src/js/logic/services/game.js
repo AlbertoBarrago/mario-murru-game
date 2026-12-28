@@ -1,3 +1,4 @@
+import { assets } from "../../assets";
 import {
   COIN_SCORE,
   ENEMY_DAMAGE,
@@ -7,6 +8,9 @@ import {
 } from "../../constants";
 import { playSound, sounds, stopSound } from "../classes/sound.js";
 import { Coin, Enemy, ParticleSystem, Player, Princess } from "../index";
+import { drawBackground } from "../rendering/background.js";
+import { drawHud } from "../rendering/hud.js";
+import { drawPlatform } from "../rendering/platforms.js";
 
 const gameState = {
   loaded: false,
@@ -252,6 +256,12 @@ export function checkCollisions() {
         gameState.player.velocityX = 0;
       } else {
         if (gameState.player.y < platform.y) {
+          if (gameState.player.velocityY > 5) {
+            gameState.particleSystem.createLandingDust(
+              gameState.player.x + gameState.player.width / 2,
+              platform.y,
+            );
+          }
           gameState.player.y = platform.y - gameState.player.height;
           gameState.player.velocityY = 0;
           gameState.player.isJumping = false;
@@ -359,36 +369,27 @@ export function checkCollisions() {
         );
       }
     }
-
-    gameState.coins.forEach((coin) => {
-      if (
-        !coin.collected &&
-        gameState.player.x + gameState.player.width > coin.x &&
-        gameState.player.x < coin.x + coin.width &&
-        gameState.player.y + gameState.player.height > coin.y &&
-        gameState.player.y < coin.y + coin.height
-      ) {
-        coin.collected = true;
-        gameState.score += COIN_SCORE;
-        playSound("coin");
-      }
-    });
-  } else {
-    // Regular levels - check collision with coins
-    gameState.coins.forEach((coin) => {
-      if (
-        !coin.collected &&
-        gameState.player.x + gameState.player.width > coin.x &&
-        gameState.player.x < coin.x + coin.width &&
-        gameState.player.y + gameState.player.height > coin.y &&
-        gameState.player.y < coin.y + coin.height
-      ) {
-        coin.collected = true;
-        gameState.score += COIN_SCORE;
-        playSound("coin");
-      }
-    });
   }
+
+  gameState.coins.forEach((coin) => {
+    if (
+      !coin.collected &&
+      gameState.player.x + gameState.player.width > coin.x &&
+      gameState.player.x < coin.x + coin.width &&
+      gameState.player.y + gameState.player.height > coin.y &&
+      gameState.player.y < coin.y + coin.height
+    ) {
+      coin.collected = true;
+      gameState.particleSystem.createExplosion(
+        coin.x + coin.width / 2,
+        coin.y + coin.height / 2,
+        6,
+        ["#fffbc4", "#ffc529"],
+      );
+      gameState.score += COIN_SCORE;
+      playSound("coin");
+    }
+  });
 }
 
 /**
@@ -651,19 +652,23 @@ export function quitGame() {
 /**
  * Render game objects
  */
-export function render() {
+export function render(title = false) {
   const { ctx, canvas } = gameState;
 
   if (!ctx || !canvas) return;
 
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  ctx.fillStyle = "#5c94fc";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  ctx.fillStyle = "#8b4513";
+  drawBackground(
+    ctx,
+    canvas.width,
+    canvas.height,
+    performance.now(),
+    gameState.player?.x ?? 0,
+  );
+  if (title) return;
   gameState.platforms.forEach((platform) => {
-    ctx.fillRect(platform.x, platform.y, platform.width, platform.height);
+    drawPlatform(ctx, platform, assets.images.terrace);
   });
 
   gameState.coins.forEach((coin) => coin.render(ctx));
@@ -691,90 +696,7 @@ export function render() {
  * Render UI elements
  */
 export function renderUI() {
-  const { ctx, canvas, player, currentLevel, score } = gameState;
-
-  // Health bar configuration
-  const healthBar = {
-    x: 20,
-    y: 15,
-    width: 150,
-    height: 15,
-    borderWidth: 2,
-  };
-
-  // Health bar with improved styling
-  // Border
-  ctx.fillStyle = "#000";
-  ctx.fillRect(
-    healthBar.x - healthBar.borderWidth,
-    healthBar.y - healthBar.borderWidth,
-    healthBar.width + healthBar.borderWidth * 2,
-    healthBar.height + healthBar.borderWidth * 2,
-  );
-
-  // Background
-  ctx.fillStyle = "#000";
-  ctx.fillRect(healthBar.x, healthBar.y, healthBar.width, healthBar.height);
-
-  // Health amount with bright green color
-  const healthWidth = (player.health / 100) * healthBar.width;
-  ctx.fillStyle = "#00ff00";
-  ctx.fillRect(healthBar.x, healthBar.y, healthWidth, healthBar.height);
-
-  // Health text - centered in the bar
-  ctx.fillStyle = "#fff";
-  ctx.font = '10px "Press Start 2P"';
-  ctx.textAlign = "center";
-  ctx.fillText(
-    `HP: ${player.health}/100`,
-    healthBar.x + healthBar.width / 2,
-    healthBar.y + 11,
-  );
-  ctx.textAlign = "left"; // Reset text alignment
-
-  // Lives with heart icons in line with HP bar
-  ctx.fillStyle = "#ff0000";
-  for (let i = 0; i < player.lives; i++) {
-    // Draw heart shape
-    const heartX = healthBar.x + healthBar.width + 30 + i * 25;
-    const heartY = healthBar.y + healthBar.height / 2 - 10;
-
-    // Heart shape
-    ctx.beginPath();
-    ctx.moveTo(heartX, heartY + 5);
-    ctx.bezierCurveTo(
-      heartX,
-      heartY,
-      heartX - 5,
-      heartY,
-      heartX - 5,
-      heartY + 5,
-    );
-    ctx.bezierCurveTo(
-      heartX - 5,
-      heartY + 10,
-      heartX,
-      heartY + 15,
-      heartX,
-      heartY + 20,
-    );
-    ctx.bezierCurveTo(
-      heartX,
-      heartY + 15,
-      heartX + 5,
-      heartY + 10,
-      heartX + 5,
-      heartY + 5,
-    );
-    ctx.bezierCurveTo(heartX + 5, heartY, heartX, heartY, heartX, heartY + 5);
-    ctx.fill();
-  }
-
-  // Level and score on the same line
-  ctx.fillStyle = "#000";
-  ctx.font = '14px "Press Start 2P"';
-  ctx.fillText(`Level: ${currentLevel}`, canvas.width - 300, healthBar.y + 11);
-  ctx.fillText(`Score: ${score}`, canvas.width - 150, healthBar.y + 11);
+  drawHud(gameState);
 }
 
 /**

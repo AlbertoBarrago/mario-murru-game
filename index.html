@@ -6,50 +6,65 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mario Murru Game</title>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    <!-- The CSS link will be automatically handled by webpack -->
 </head>
 
 <body>
     <div id="game-container">
         <canvas id="gameCanvas" width="800" height="480"></canvas>
-        <div id="loading">Loading game assets...</div>
+        <div id="loading" role="status">Loading game assets...</div>
         <div id="startScreen">
-            <h1>MARIO MURRU</h1>
-            <p>Use Arrow Keys or WASD to move<br>Space to jump</p>
-            <p class="blink">PRESS ENTER TO START</p>
-            <button id="start-button">START GAME</button>
-        </div>
-        <div id="instructions" style="display: none;">
-            Controls: Arrow Keys/WASD to move, Space to jump<br>
-            Press T to toggle character style (Human/Pepe)<br>
-            Press R to restart game when game over<br>
-            Press P to pause game<br>
-            Press M to toggle sound<br>
-            Press Q to quit game
+            <h1 aria-label="Mario Murru">
+                <svg viewBox="0 0 62 30" aria-hidden="true" shape-rendering="crispEdges">
+                    <defs>
+                        <path id="letter-m" d="M0 11V0H3V1H4V3H5V5H6V3H7V1H8V0H11V11H8V6H7V8H6V9H5V8H4V6H3V11Z"/>
+                        <path id="letter-r" fill-rule="evenodd"
+                              d="M0 11V0H8V1H9V6H8V7H7V8H8V9H9V11H5V9H4V7H3V11Z M3 2V5H6V2Z"/>
+                        <path id="letter-u" d="M0 0H3V8H6V0H9V10H8V11H1V10H0Z"/>
+                        <g id="mario">
+                            <use href="#letter-m"/>
+                            <path transform="translate(13)" fill-rule="evenodd"
+                                  d="M0 11V2H1V1H2V0H7V1H8V2H9V11H6V8H3V11Z M3 3V6H6V3Z"/>
+                            <use href="#letter-r" x="24"/>
+                            <path d="M35 0H40V2H39V9H40V11H35V9H36V2H35Z"/>
+                            <path transform="translate(42)" fill-rule="evenodd"
+                                  d="M0 1H1V0H8V1H9V10H8V11H1V10H0Z M3 3V8H6V3Z"/>
+                        </g>
+                        <g id="murru">
+                            <use href="#letter-m"/>
+                            <use href="#letter-u" x="13"/>
+                            <use href="#letter-r" x="24"/>
+                            <use href="#letter-r" x="35"/>
+                            <use href="#letter-u" x="46"/>
+                        </g>
+                        <g id="title-letters">
+                            <use href="#mario" x="5" y="1"/>
+                            <use href="#murru" x="3" y="15"/>
+                        </g>
+                        <linearGradient id="cream" x2="0" y2="1">
+                            <stop stop-color="#fffdec"/>
+                            <stop offset=".72" stop-color="#fff0bc"/>
+                            <stop offset=".72" stop-color="#ffd38a"/>
+                        </linearGradient>
+                        <linearGradient id="gold" x2="0" y2="1">
+                            <stop stop-color="#fff17b"/>
+                            <stop offset=".64" stop-color="#ffc438"/>
+                            <stop offset=".64" stop-color="#ff982e"/>
+                        </linearGradient>
+                    </defs>
+                    <g stroke="#191536" stroke-width="2">
+                        <use href="#title-letters" y="2" x="1"/>
+                        <use href="#title-letters" y="1" x="1"/>
+                        <use href="#title-letters"/>
+                    </g>
+                    <use href="#title-letters" y="2" x="1" fill="#723451"/>
+                    <use href="#title-letters" y="1" fill="#c14a42"/>
+                    <use href="#mario" x="5" y="1" fill="url(#cream)"/>
+                    <use href="#murru" x="3" y="15" fill="url(#gold)"/>
+                </svg>
+            </h1>
+            <button type="button" id="start-button">START GAME</button>
         </div>
     </div>
-    <script>
-        window.addEventListener('load', () => {
-            document.getElementById('start-button').addEventListener('click', () => {
-                document.getElementById('startScreen').style.display = 'none';
-                document.getElementById('instructions').style.display = 'block';
-                setTimeout(() => {
-                    document.getElementById('instructions').style.display = 'none';
-                }, 2000);
-
-                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-                if (audioContext.state === 'suspended') {
-                    audioContext.resume();
-                }
-
-                window.gameStarted = true;
-                if (window.startGame) {
-                    window.startGame();
-                }
-            });
-        });
-    </script>
-    <!-- The script tag will be automatically injected by webpack -->
 </body>
 
 </html>

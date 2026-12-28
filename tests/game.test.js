@@ -19,6 +19,8 @@ import { playSound, sounds, stopSound } from "../src/js/logic/classes/sound";
 import { Player, Enemy, Coin, ParticleSystem } from "../src/js/logic/index";
 
 const mockContext = {
+  save: jest.fn(),
+  restore: jest.fn(),
   clearRect: jest.fn(),
   fillRect: jest.fn(),
   fillStyle: "",
@@ -111,6 +113,7 @@ jest.mock("../src/js/logic/classes/particles", () => {
     update: jest.fn(),
     render: jest.fn(),
     createExplosion: jest.fn(),
+    createLandingDust: jest.fn(),
     createScorePopup: jest.fn(),
     pause: jest.fn(),
     resume: jest.fn(),
@@ -596,6 +599,13 @@ describe("Game Service", () => {
       expect(mockContext.clearRect).not.toHaveBeenCalled();
     });
 
+    it("keeps gameplay objects out of the title scene", () => {
+      render(true);
+      expect(gameState.player.render).not.toHaveBeenCalled();
+      expect(gameState.coins[0].render).not.toHaveBeenCalled();
+      expect(mockContext.fillText).not.toHaveBeenCalled();
+    });
+
     it("should render all game objects", () => {
       render();
       expect(mockContext.clearRect).toHaveBeenCalled();
@@ -616,6 +626,14 @@ describe("Game Service", () => {
   describe("renderUI", () => {
     beforeEach(() => {
       gameState.player = new Player();
+    });
+
+    it("shows collected coins independently of score", () => {
+      gameState.coins = [{ collected: true }, { collected: false }];
+      renderUI();
+      expect(mockContext.fillText).toHaveBeenCalledWith(
+        "1/2", expect.any(Number), expect.any(Number),
+      );
     });
 
     it("should render health bar, lives, level and score", () => {
