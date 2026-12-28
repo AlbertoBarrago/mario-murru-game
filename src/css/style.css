@@ -1,186 +1,111 @@
 body {
     margin: 0;
-    padding: 0;
-    font-family: "Press Start 2P", cursive;
-    background-color: #222;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    font-family: "Press Start 2P", monospace;
+    background-color: #1c1328;
+    background-image:
+        repeating-linear-gradient(135deg, #ffffff04 0 2px, transparent 2px 6px),
+        radial-gradient(ellipse at center, #462643, #170f22 76%);
 }
 
 #game-container {
     position: relative;
-    width: 800px;
-    height: 480px;
+    container-type: inline-size;
+    width: min(800px, 100vw, 166.6667vh);
+    width: min(800px, 100vw, 166.6667dvh);
+    aspect-ratio: 5 / 3;
+    box-shadow:
+        0 0 0 4px #110d21,
+        0 0 0 6px #57324e,
+        0 20px 60px #0e081bc9;
 }
 
 #gameCanvas {
     display: block;
-    background-color: #5c94fc;
-    border: 4px solid #333;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+}
+
+#loading,
+#startScreen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 #loading {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.8);
-    color: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 24px;
-    z-index: 20;
+    z-index: 1;
+    color: #fff3cc;
+    background: #21162f;
+    font-size: 3cqw;
 }
 
 #startScreen {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.8);
-    color: white;
-    display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    z-index: 10;
-    text-align: center;
-    padding: 20px;
-    box-sizing: border-box;
 }
 
 #startScreen h1 {
-    font-size: 36px;
-    color: #e7a61a;
-    text-shadow: 3px 3px 0 #d35400;
-    margin-bottom: 30px;
+    position: absolute;
+    top: 8%;
+    width: 54.25%;
+    margin: 0;
 }
 
-#startScreen p {
-    margin: 10px 0;
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-#startScreen .blink {
-    animation: blink 1s infinite;
-    color: #e74c3c;
-    font-size: 18px;
-    margin-top: 30px;
-}
-
-@keyframes blink {
-    0% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: 0;
-    }
-
-    100% {
-        opacity: 1;
-    }
+#startScreen svg {
+    display: block;
+    width: 100%;
 }
 
 #start-button {
-    margin-top: 20px;
-    background-color: #e74c3c;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    font-family: "Press Start 2P", cursive;
-    font-size: 16px;
+    --edge: max(2px, 0.5cqw);
+    position: absolute;
+    top: 73%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8em;
+    min-height: max(44px, 7.5cqw);
+    padding: 0 1.5em;
+    border: var(--edge) solid #191536;
+    background: #ffcd42;
+    color: #211636;
+    box-shadow:
+        inset 0 var(--edge) #fff598,
+        inset 0 calc(-1 * var(--edge)) #f28a2f,
+        0 var(--edge) #a54042,
+        0 calc(2 * var(--edge)) #191536;
+    font: inherit;
+    font-size: clamp(10px, 2cqw, 16px);
     cursor: pointer;
-    border: 3px solid white;
-    transition: all 0.3s;
+    touch-action: manipulation;
+}
+
+#start-button::before {
+    content: "";
+    width: 0.8em;
+    height: 1em;
+    background: currentColor;
+    clip-path: polygon(0 0, 33% 0, 33% 20%, 66% 20%, 66% 40%, 100% 40%,
+        100% 60%, 66% 60%, 66% 80%, 33% 80%, 33% 100%, 0 100%);
 }
 
 #start-button:hover {
-    background-color: #c0392b;
-    transform: scale(1.05);
+    background: #ffe96b;
 }
 
-#instructions {
-    position: absolute;
-    bottom: 20px;
-    left: 0;
-    width: 100%;
-    background-color: rgba(0, 0, 0, 0.7);
-    color: white;
-    padding: 10px;
-    font-size: 12px;
-    text-align: center;
-    line-height: 1.5;
-    z-index: 5;
+#start-button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
 }
 
-canvas {
-    font-smooth: never;
-    -webkit-font-smoothing: none;
-}
-
-/* cyrillic-ext */
-@font-face {
-    font-family: "Press Start 2P";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url(https://fonts.gstatic.com/s/pressstart2p/v16/e3t4euO8T-267oIAQAu6jDQyK3nYivNm4I81PZQ.woff2)
-        format("woff2");
-    unicode-range:
-        U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-/* cyrillic */
-@font-face {
-    font-family: "Press Start 2P";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url(https://fonts.gstatic.com/s/pressstart2p/v16/e3t4euO8T-267oIAQAu6jDQyK3nRivNm4I81PZQ.woff2)
-        format("woff2");
-    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-/* greek */
-@font-face {
-    font-family: "Press Start 2P";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url(https://fonts.gstatic.com/s/pressstart2p/v16/e3t4euO8T-267oIAQAu6jDQyK3nWivNm4I81PZQ.woff2)
-        format("woff2");
-    unicode-range:
-        U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
-}
-/* latin-ext */
-@font-face {
-    font-family: "Press Start 2P";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url(https://fonts.gstatic.com/s/pressstart2p/v16/e3t4euO8T-267oIAQAu6jDQyK3nbivNm4I81PZQ.woff2)
-        format("woff2");
-    unicode-range:
-        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
-        U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
-        U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-    font-family: "Press Start 2P";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url(https://fonts.gstatic.com/s/pressstart2p/v16/e3t4euO8T-267oIAQAu6jDQyK3nVivNm4I81.woff2)
-        format("woff2");
-    unicode-range:
-        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-        U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-        U+2212, U+2215, U+FEFF, U+FFFD;
+#start-button:active {
+    transform: translateY(calc(-50% + var(--edge)));
+    box-shadow: inset 0 var(--edge) #f28a2f, 0 var(--edge) #191536;
 }

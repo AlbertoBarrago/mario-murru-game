@@ -8,7 +8,7 @@ const soundPaths = {
   damage: "../../../public/sounds/damage.wav",
   gameOver: "../../../public/sounds/gameOver.wav",
   levelComplete: "../../../public/sounds/levelUp.wav",
-  backgroundMusic: "../../../public/sounds/background.mp3",
+  backgroundMusic: "public/sounds/sunset-run.mp3",
   gameComplete: "../../../public/sounds/gameComplete.wav",
 };
 
@@ -74,7 +74,7 @@ function initSounds() {
       // Set properties for background music
       if (key === "backgroundMusic") {
         sounds[key].loop = true;
-        sounds[key].volume = 0.5;
+        sounds[key].volume = 0.32;
       }
 
       // Add event listeners

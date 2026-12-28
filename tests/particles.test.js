@@ -22,6 +22,15 @@ describe("Particles", () => {
     };
   });
 
+  test("landing dust moves outwards and expires", () => {
+    particles.createLandingDust(100, 200);
+    particles.update();
+    expect(particles.particles.some(p => p.x < 88 && p.y < 200)).toBe(true);
+    expect(particles.particles.some(p => p.x > 112 && p.y < 200)).toBe(true);
+    for (let frame = 0; frame < 20; frame++) particles.update();
+    expect(particles.particles).toHaveLength(0);
+  });
+
   test("should initialize with empty particles array", () => {
     expect(particles.particles).toEqual([]);
     expect(particles.scorePopups).toBeUndefined();

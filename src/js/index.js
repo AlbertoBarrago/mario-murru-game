@@ -40,10 +40,20 @@ function init() {
   });
 }
 
+/** Start from either the title button or the keyboard. */
+function begin(skipToFinal = false) {
+  if (!gameState.loaded || gameState.started) return;
+  document.getElementById("startScreen").style.display = "none";
+  startGame(skipToFinal);
+}
+
 /**
  * Set up event listeners for keyboard input
  */
 function setupEventListeners() {
+  document
+    .getElementById("start-button")
+    .addEventListener("click", () => begin());
   window.addEventListener("keydown", (e) => {
     gameState.keys[e.code] = true;
 
@@ -51,13 +61,7 @@ function setupEventListeners() {
       toggleMute();
     }
 
-    if (e.code === "Enter" && !gameState.started) {
-      const startScreen = document.getElementById("startScreen");
-      if (startScreen) {
-        startScreen.style.display = "none";
-      }
-      startGame(e.shiftKey);
-    }
+    if (e.code === "Enter") begin(e.shiftKey);
 
     if (e.code === "KeyP" && gameState.started) {
       togglePause();
@@ -89,7 +93,7 @@ function gameLoop() {
   }
 
   if (!state.started) {
-    render();
+    render(true);
   } else if (state.over) {
     renderGameOver();
   } else {

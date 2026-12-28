@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="192" height="30" viewBox="0 0 192 30" shape-rendering="crispEdges">
+  <defs>
+    <g id="coppo">
+      <path fill="#a93835" d="M0 2h16v6H0z"/>
+      <path fill="#f1743c" d="M0 2h16v2H0zM2 4h10v4H2z"/>
+      <path fill="#ffb452" d="M2 2h8v4H2zM0 6h4v2H0z"/>
+      <path fill="#ffe18b" d="M2 2h6v2H2z"/>
+      <path fill="#d84b2e" d="M10 2h2v2h2v4h-4zM0 4h2v2H0z"/>
+      <path fill="#74263a" d="M14 4h2v4h-2zM0 8h12v2H0z"/>
+      <path fill="#ff9546" d="M0 8h2V6h8v2H4v2H0z"/>
+      <path fill="#542139" d="M4 8h6v2H4z"/>
+    </g>
+    <g id="course">
+      <use xlink:href="#coppo"/>
+      <use xlink:href="#coppo" x="16"/>
+      <use xlink:href="#coppo" x="32"/>
+      <use xlink:href="#coppo" x="48"/>
+      <path fill="#ffdd86" d="M18 6h4v2h-4zM52 4h4v2h-4z"/>
+      <path fill="#e96232" d="M38 4h4v2h-4zM24 2h2v2h-2z"/>
+    </g>
+    <g id="stone">
+      <path fill="#93606a" d="M0 0h30v6h-2v2H0z"/>
+      <path fill="#ce9074" d="M0 0h26v2h2v4H0z"/>
+      <path fill="#f3b982" d="M0 2h16v2H4v2H0zM20 2h4v2h-4z"/>
+      <path fill="#ae7068" d="M10 4h4v2h-4zM24 4h4v2h-4z"/>
+    </g>
+    <g id="wall">
+      <use xlink:href="#stone"/>
+      <use xlink:href="#stone" x="32"/>
+      <use xlink:href="#stone" x="64"/>
+      <path fill="#b8796d" d="M34 0h20v4H34zM80 2h8v4h-8z"/>
+      <path fill="#e8a77a" d="M32 2h8v2h-8zM44 4h6v2h-6zM72 4h4v2h-4z"/>
+    </g>
+    <g id="ivy">
+      <path fill="#243f41" d="M0 0h22v4h-4v2h-6v2H6V4H0z"/>
+      <path fill="#31805b" d="M0 0h6v2h4V0h6v4h-6v4H8V4H2zM18 0h4v2h-4z"/>
+      <path fill="#89b947" d="M2 0h4v2H2zM6 2h4v2H6zM12 0h4v2h-4zM16 2h2v2h-2z"/>
+      <path fill="#d4df66" d="M2 0h2v2H2zM10 4h2v2h-2z"/>
+    </g>
+  </defs>
+  <path fill="#422339" d="M0 0h192v30H0z"/>
+  <use xlink:href="#course"/>
+  <use xlink:href="#course" x="64"/>
+  <use xlink:href="#course" x="128"/>
+  <use xlink:href="#wall" y="12"/>
+  <use xlink:href="#wall" x="96" y="12"/>
+  <use xlink:href="#wall" x="-16" y="20"/>
+  <use xlink:href="#wall" x="80" y="20"/>
+  <use xlink:href="#stone" x="176" y="20"/>
+  <path fill="#714055" d="M0 12h192v2H0zM12 14h4v2h-4zM76 14h4v2h-4zM156 14h4v2h-4z"/>
+  <use xlink:href="#ivy" x="24" y="10"/>
+  <use xlink:href="#ivy" transform="translate(152 10) scale(-1 1)"/>
+  <use xlink:href="#ivy" x="120" y="14"/>
+  <path fill="#d53459" d="M36 10h4v4h-4zM132 14h4v4h-4zM140 10h4v4h-4z"/>
+  <path fill="#ff9090" d="M36 10h2v2h-2zM132 14h2v2h-2zM140 10h2v2h-2z"/>
+</svg>
